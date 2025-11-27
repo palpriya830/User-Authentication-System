@@ -1,0 +1,29 @@
+Using it with a with statement
+def create_user_table():
+    conn = db_connection()
+    if conn:
+        with conn:  # context manager ensures commit/rollback
+            cursor = conn.cursor()
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS users (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    username TEXT NOT NULL,
+                    email TEXT NOT NULL UNIQUE,
+                    password TEXT NOT NULL
+                )
+            """)
+No need to call conn.commit() or conn.close()
+Automatically commits changes or rolls back on exceptions.
+Closes the connection when done.
+Cleaner and less error-prone code.
+
+
+pip install bcrypt passlib[bcrypt] python-jose[cryptography]
+We need:
+passlib → password hashing & verification
+bcrypt internally checks: Does this plain password MATCH the stored hash?
+python-jose → signing JWT tokens
+
+for JWT Tokens:
+pip install fastapi uvicorn passlib[bcrypt] python-jose[cryptography] pydantic
+
